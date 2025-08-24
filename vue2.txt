@@ -1,0 +1,220 @@
+🔹 PDF 1: Setting Up Express.js Environment
+1.1 What is Express.js?
+
+Node.js → lets us run JavaScript outside the browser (on the server).
+
+Express.js → a framework built on top of Node.js to make server development easier.
+
+👉 Without Express, handling requests in Node.js is complicated.
+👉 With Express, you can handle routes, middleware, APIs, dynamic content easily.
+
+1.2 What is npm?
+
+npm = Node Package Manager
+
+Think of it like a Play Store/App Store for Node.js packages.
+
+Used to install libraries.
+
+Two types of installation:
+
+Global (available everywhere)
+
+npm install -g <package-name>
+
+
+Example: installing tools like nodemon.
+
+Local (available only in project folder)
+
+npm install <package-name>
+
+
+Example: installing express.
+
+1.3 Installing Node.js
+
+Download from official website:
+
+Windows: node-v20.10.0-x64.msi
+
+Mac: node-v20.10.0.pkg
+
+Once installed, check version:
+
+node -v
+npm -v
+
+1.4 Setting up an Express project
+Step 1: Initialize a Node.js project
+mkdir myapp
+cd myapp
+npm init -y
+
+
+👉 This creates package.json (project info).
+
+Step 2: Install Express.js
+npm install express
+
+Step 3: Create an Express App
+
+👉 Make index.js:
+
+// Import express
+const express = require('express');
+
+// Create an express application
+const app = express();
+
+// Define a route (GET request at '/')
+app.get('/', (req, res) => {
+  res.send('Hello, Express!');
+});
+
+// Start the server
+app.listen(3000, () => {
+  console.log('Server running at http://localhost:3000');
+});
+
+
+👉 Run it:
+
+node index.js
+
+
+Open browser → http://localhost:3000
+
+Output → Hello, Express!
+
+🔹 PDF 2: Routing in Express.js
+2.1 What is Routing?
+
+Routing = deciding what should happen when a user visits a certain URL.
+
+Example:
+
+GET / → Home Page
+
+GET /about → About Page
+
+POST /login → Handle login form
+
+2.2 Express Routing Methods
+
+In Express, we define routes like this:
+
+app.get(path, handler)
+app.post(path, handler)
+app.put(path, handler)
+app.delete(path, handler)
+
+
+👉 Example:
+
+const express = require('express');
+const app = express();
+
+// GET route
+app.get('/hello', (req, res) => {
+  res.send('Hello World!');
+});
+
+// POST route
+app.post('/login', (req, res) => {
+  res.send('Login form submitted');
+});
+
+// PUT route
+app.put('/update', (req, res) => {
+  res.send('Data updated');
+});
+
+// DELETE route
+app.delete('/delete', (req, res) => {
+  res.send('Data deleted');
+});
+
+app.listen(3000, () => console.log('Server running on port 3000'));
+
+2.3 Route Parameters
+
+Sometimes we want dynamic routes.
+
+👉 Example:
+
+app.get('/user/:id', (req, res) => {
+  res.send(`User ID is ${req.params.id}`);
+});
+
+
+Visiting /user/101 → Output: User ID is 101
+
+Visiting /user/999 → Output: User ID is 999
+
+Here :id is a parameter.
+
+2.4 Route Modularity (express.Router)
+
+If app grows big, keeping all routes in index.js becomes messy.
+So we use express.Router() to organize.
+
+👉 Example:
+
+📌 things.js
+
+const express = require('express');
+const router = express.Router();
+
+router.get('/', (req, res) => {
+  res.send('Things Home Page');
+});
+
+router.get('/about', (req, res) => {
+  res.send('About Things');
+});
+
+module.exports = router;
+
+
+📌 index.js
+
+const express = require('express');
+const app = express();
+const things = require('./things');
+
+// Use router
+app.use('/things', things);
+
+app.listen(3000, () => console.log('Server running on port 3000'));
+
+
+👉 Now:
+
+Visit /things/ → "Things Home Page"
+
+Visit /things/about → "About Things"
+
+✅ Discussion Questions Recap
+
+How do you install Express? → npm install express
+
+Route Parameters vs Query Parameters:
+
+/user/:id → route param (part of path)
+
+/user?id=101 → query param (after ?)
+
+Complex Routing → use express.Router, nested routes, and middleware.
+
+✨ So far you learned:
+
+How to set up Node.js + Express project.
+
+How to define routes (GET, POST, PUT, DELETE).
+
+How to use route parameters.
+
+How to organize routes with express.Router.
+
+

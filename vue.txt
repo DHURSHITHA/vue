@@ -1,0 +1,472 @@
+🌐 UNIT I – FRONT-END DEVELOPMENT USING VUE.JS
+1. What is Vue.js? 
+
+Vue.js is a JavaScript framework for building user interfaces (UI).
+
+It works with standard HTML, CSS, and JS but makes UI creation easier and reactive.
+
+It is component-based (we build small reusable parts).
+
+Vue focuses on the view layer only (not backend).
+
+Vue uses directives (special attributes like v-bind, v-if) to make HTML dynamic.
+
+👉 Example:
+Without Vue (plain JS), you’d need a lot of DOM code to update a <p> tag.
+With Vue, you just bind data → Vue updates automatically when data changes.
+
+2. Setting Up a Vue Page 
+
+Steps:
+
+Start with a normal HTML page.
+
+Add a <div id="app"> (Vue attaches here).
+
+Add Vue script:
+
+<script src="https://unpkg.com/vue@3/dist/vue.global.js"></script>
+
+
+Create a Vue instance:
+
+const app = Vue.createApp({
+  data() {
+    return { message: "Hello World!" }
+  }
+})
+app.mount('#app')
+
+
+Use data in HTML with interpolation ({{ }}):
+
+<div id="app">{{ message }}</div>
+
+
+👉 Output: Hello World!
+
+3. Text Interpolation 
+
+Interpolation = embedding Vue data into HTML.
+
+Syntax: {{ variableName }}
+
+Example:
+
+<p>{{ studentName }}</p>
+
+
+If studentName = "Raj", the browser shows → Raj.
+
+🎯 4. Vue Directives (LM2) 【User Notes】
+
+Directives = special HTML attributes that start with v-.
+They control how HTML behaves based on Vue data.
+
+4.1 v-bind
+
+Connects an HTML attribute to Vue data.
+
+Example:
+
+<img v-bind:src="imageUrl">
+
+
+If imageUrl = "cat.png", it loads cat.png.
+
+Shorthand:
+
+<img :src="imageUrl">
+
+
+Can also bind class dynamically:
+
+<div :class="{ highlight: isImportant }"></div>
+
+
+→ Applies highlight CSS class only if isImportant = true.
+
+4.2 v-if / v-else-if / v-else
+
+Used for conditional rendering (element appears only if condition is true).
+
+Example:
+
+<p v-if="stock > 3">In stock</p>
+<p v-else-if="stock > 0">Few left</p>
+<p v-else>Not in stock</p>
+
+
+Vue checks conditions in order.
+
+4.3 v-show
+
+Shows/hides element using CSS (display:none).
+
+Example:
+
+<div v-show="isVisible">Hello</div>
+
+
+Difference from v-if:
+
+v-if creates/destroys element.
+
+v-show keeps element but hides it → better for frequent toggling.
+
+4.4 v-for
+
+Loops through arrays or objects → creates list elements.
+
+Example:
+
+<ul>
+  <li v-for="item in foods">{{ item }}</li>
+</ul>
+
+
+If foods = ['Pizza', 'Pasta'], output is:
+
+Pizza
+Pasta
+
+
+With index:
+
+<p v-for="(food, index) in foods">{{ index }}: {{ food }}</p>
+
+4.5 v-on
+
+Handles events (clicks, keypress, submit). 
+
+Example:
+
+<button v-on:click="sayHello">Click</button>
+
+
+Shorthand:
+
+<button @click="sayHello">Click</button>
+
+4.6 v-model
+
+Creates two-way binding between form inputs and Vue data.
+
+Example:
+
+<input v-model="username">
+<p>Welcome {{ username }}</p>
+
+
+Typing in input instantly updates username.
+
+⚡ 5. Vue Events (LM3) 
+
+Events = actions user performs (click, submit, keypress).
+
+Handled with v-on / @.
+
+Example:
+<button @click="increaseCount">Add</button>
+<p>{{ count }}</p>
+
+data() { return { count: 0 } },
+methods: {
+  increaseCount() { this.count++ }
+}
+
+Event Modifiers
+
+.once → run event only once.
+
+<button @click.once="greet">Click once</button>
+
+
+.prevent → prevent default (e.g., stop form from refreshing).
+
+<form @submit.prevent="saveData"></form>
+
+
+.stop → stop event bubbling.
+
+.self, .capture, .passive → advanced control.
+
+Custom Events
+
+Child → Parent communication.
+
+Parent listens using v-on.
+
+Example:
+
+<ChildComponent @update="refreshData"></ChildComponent>
+
+📘 Exam-Oriented Quick Summary
+
+Vue Basics
+
+Framework for reactive UIs.
+
+Uses directives and data binding.
+
+Directives
+
+v-bind → bind attributes.
+
+v-if / v-else-if / v-else → conditional rendering.
+
+v-show → toggle visibility (faster for frequent toggles).
+
+v-for → loops (with optional index).
+
+v-on / @ → event handling.
+
+v-model → two-way data binding (forms).
+
+Events
+
+Handled with v-on or @.
+
+Event modifiers: .once, .prevent, .stop.
+
+Custom events: allow child → parent communication.
+
+
+
+
+
+
+
+
+LM4 – Vue Methods and Computed Properties
+1. Vue Methods
+What are Methods?
+
+Methods are functions defined inside the Vue instance under the methods property.
+
+They are used to perform actions, especially when events occur, like clicking a button.
+
+They can also be used for calculations or updating data.
+
+Basic Example
+<div id="app">
+  <button @click="sayHello">Click me</button>
+  <p>{{ message }}</p>
+</div>
+
+<script>
+const app = Vue.createApp({
+  data() {
+    return { message: '' }
+  },
+  methods: {
+    sayHello() {
+      this.message = 'Hello World!'
+    }
+  }
+})
+app.mount('#app')
+</script>
+
+
+When you click the button, the sayHello method runs and updates message.
+
+this.message refers to the data property message inside the Vue instance.
+
+Calling a Method with Event Object
+
+Every event in HTML passes an event object automatically.
+
+This object contains information about the event, like:
+
+event.target → the element that triggered the event
+
+event.type → type of event (click, mousemove)
+
+event.offsetX / offsetY → mouse position
+
+Example: Tracking Mouse Position
+
+<div id="app">
+  <div @mousemove="mousePos" style="width:200px;height:200px;background:#eee;"></div>
+  <p>X: {{ xPos }}, Y: {{ yPos }}</p>
+</div>
+
+<script>
+const app = Vue.createApp({
+  data() {
+    return { xPos: 0, yPos: 0 }
+  },
+  methods: {
+    mousePos(event) {
+      this.xPos = event.offsetX
+      this.yPos = event.offsetY
+    }
+  }
+})
+app.mount('#app')
+</script>
+
+
+Move your mouse over the div → X and Y positions update live.
+
+Passing Arguments to Methods
+
+Methods can also take arguments.
+
+Example: Counting moose sightings.
+
+<button @click="addMoose(1)">+1</button>
+<button @click="addMoose(5)">+5</button>
+<button @click="addMoose(-1)">-1</button>
+<p>Moose count: {{ count }}</p>
+
+<script>
+const app = Vue.createApp({
+  data() {
+    return { count: 0 }
+  },
+  methods: {
+    addMoose(number) {
+      this.count += number
+    }
+  }
+})
+app.mount('#app')
+</script>
+
+
+All buttons use the same method but with different arguments.
+
+2. Vue Computed Properties
+What are Computed Properties?
+
+Computed properties are like data properties but calculated from other data.
+
+They update automatically when their dependencies change.
+
+You don’t call them like methods—they behave like normal data in your template.
+
+Example: Checkbox Feedback
+<input type="checkbox" v-model="chbxVal"> {{ isImportant }}
+
+<script>
+const app = Vue.createApp({
+  data() {
+    return { chbxVal: false }
+  },
+  computed: {
+    isImportant() {
+      return this.chbxVal ? 'yes' : 'no'
+    }
+  }
+})
+app.mount('#app')
+</script>
+
+
+If chbxVal is true, isImportant shows yes; if false, it shows no.
+
+Computed properties react automatically to changes.
+
+3. Computed Properties vs Methods
+Feature	Methods	Computed
+When run	Only when called	Automatically when dependencies change
+Arguments	Can take arguments	Cannot take arguments
+Template usage	@click="methodName"	{{ computedPropertyName }}
+Reactivity	Not automatic	Automatic, reactive
+LM5 – Vue CSS Bindings, Event Modifiers and Watchers
+1. Vue CSS Bindings
+1.1 Inline Styling
+
+v-bind:style allows dynamic inline styles based on Vue data.
+
+<input type="range" v-model="opacityVal">
+<div v-bind:style="{ backgroundColor: 'rgba(155,20,20,'+opacityVal+')' }">
+  Drag the range above to change opacity.
+</div>
+
+<script>
+const app = Vue.createApp({
+  data() {
+    return { opacityVal: 0.5 }
+  }
+})
+app.mount('#app')
+</script>
+
+
+The div’s opacity changes as you move the slider.
+
+1.2 Assign a Class
+
+v-bind:class can toggle CSS classes dynamically.
+
+<img v-for="(img,index) in images"
+     :src="img.url"
+     @click="select(index)"
+     :class="{ selClass: img.sel }">
+
+
+If img.sel is true, the class selClass is applied; otherwise, it’s removed.
+
+1.3 Merging Classes
+
+Vue merges class="" and v-bind:class="".
+
+v-bind:class can take an object or array for more complex logic.
+
+2. Vue Watchers
+What are Watchers?
+
+Watchers “watch” a data property and run code automatically when it changes.
+
+Use watchers when you need side effects or validation on data changes.
+
+Example: Restricting Range Values
+<input type="range" v-model="rangeVal">
+<p>{{ rangeVal }}</p>
+
+<script>
+const app = Vue.createApp({
+  data() {
+    return { rangeVal: 70 }
+  },
+  watch: {
+    rangeVal(val) {
+      if (val > 20 && val < 60) {
+        this.rangeVal = val < 40 ? 20 : 60
+      }
+    }
+  }
+})
+app.mount('#app')
+</script>
+
+
+Values between 20 and 60 are corrected automatically.
+
+Watchers have access to the new value and old value if needed.
+
+Summary
+Concept	What it Does	When to Use
+Methods	Functions triggered by events	Clicks, input changes, custom actions
+Computed	Auto-calculated values	Displaying derived data dynamically
+CSS Bindings	Dynamic styling and classes	Responsive design, highlighting, toggles
+Event Modifiers	.stop, .prevent, .once, etc.	Control event flow and behavior
+Watchers	React to data changes	Validation, conditional logic, side effects
+Tips to Remember
+
+Methods → triggered by action.
+
+Computed → triggered by dependency change.
+
+Watchers → triggered by data change and allow side effects.
+
+Event Modifiers → control events (.stop stops bubbling, .prevent stops default, .once triggers once).
+
+CSS Bindings → change styles/classes dynamically using Vue data.
+
+
+
+
